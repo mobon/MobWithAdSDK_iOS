@@ -14,7 +14,7 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		2UAaX2YGZ0pSBYF9xEfNORqMHDo=
+		jvSYJTvu+Z3kdNm3UKKA6Eq5ysQ=
 		</data>
 		<key>MWFullBannerDefaultView.nib</key>
 		<data>
@@ -122,7 +122,7 @@
 		</data>
 		<key>Modules/MobWithADSDKFramework.swiftmodule/arm64-apple-ios.abi.json</key>
 		<data>
-		OfVVvIBM55c0YOW9elGp9ClPUuE=
+		6kHc1KeA3HB2ig6Z0wAq6+bAZz4=
 		</data>
 		<key>Modules/MobWithADSDKFramework.swiftmodule/arm64-apple-ios.private.swiftinterface</key>
 		<data>
@@ -138,7 +138,7 @@
 		</data>
 		<key>Modules/MobWithADSDKFramework.swiftmodule/arm64-apple-ios.swiftmodule</key>
 		<data>
-		IvX82PXP0VGoec5FkRl/YEJmYq4=
+		d6emWJMuugWxWu7cHcwHwNALKaI=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -394,7 +394,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			IimwthPwRQQLIcqHGI6O6D2ftQyf5K8V+PszRGMP53E=
+			UYZCo0QiK7bPY6fXK4IcwbT1hoNYWYIikXwLBUvbiI0=
 			</data>
 		</dict>
 		<key>Modules/MobWithADSDKFramework.swiftmodule/arm64-apple-ios.private.swiftinterface</key>
@@ -422,7 +422,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			/CVs1C/gPAaikDL2u4VjrSFL0OQYj3z/D3opfboo4Kc=
+			sVMD/pYGE/BHjqNO/nRSRW2IGmXpDYbrtI47SaQWLrU=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>
