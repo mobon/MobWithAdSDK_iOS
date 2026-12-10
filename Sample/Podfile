@@ -8,7 +8,7 @@ target 'Sample' do
 
   use_frameworks!
 
-  pod 'MobWithAdSDK', '1.3.40'
+  pod 'MobWithAdSDK', '1.3.41'
   
   pod 'MobWithAdMobAdapter', '1.0.0'
   
