@@ -1,12 +1,13 @@
 // swift-interface-format-version: 1.0
 // swift-compiler-version: Apple Swift version 6.2.3 effective-5.10 (swiftlang-6.2.3.3.21 clang-1700.6.3.2)
-// swift-module-flags: -target arm64-apple-ios14.0 -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name MobWithADSDKFramework
+// swift-module-flags: -target arm64-apple-ios15.0 -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name MobWithADSDKFramework
 // swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2.3
 import AVFoundation
 import AdSupport
 import AppTrackingTransparency
 import CoreTelephony
 import Foundation
+import Network
 import OSLog
 import StoreKit
 import Swift
@@ -279,6 +280,7 @@ public struct VMAPExtension {
   case adop
   case cauly
   case adpopcorn
+  case moloco
   public var string: Swift.String {
     get
   }
@@ -1140,6 +1142,7 @@ extension MobWithADSDKFramework.VastMediaFiles : Swift.Equatable {
   @objc public func setPangleAppId(appId: Swift.String)
   @objc public func setDTExchangeAppID(appId: Swift.String)
   @objc public func setInMobiAccountId(accountId: Swift.String)
+  @objc public func setMolocoAppKey(_ appKey: Swift.String)
   @objc override dynamic public init()
   @objc deinit
 }
@@ -1349,6 +1352,9 @@ extension UIKit.UIView {
   #endif
 }
 @objc @_inheritsConvenienceInitializers public class MobWithRewardAd : ObjectiveC.NSObject {
+  @objc public var rewardTrigger: MobWithADSDKFramework.MMRewardTrigger {
+    @objc get
+  }
   @objc weak public var adDelegate: (any MobWithADSDKFramework.MobWithRewardAdDelegate)?
   weak public var rootViewController: UIKit.UIViewController? {
     get
@@ -1453,6 +1459,12 @@ extension Swift.Dictionary {
     get
   }
 }
+@objc public protocol MWBiddingAdapterBase : MobWithADSDKFramework.MWAdapterBase {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc func getToken(completion: @escaping (Swift.String?) -> Swift.Void)
+  #endif
+  @objc func loadAd(adRequestInfo: MobWithADSDKFramework.MMAdRequestInfo, adMarkup: Swift.String) -> Swift.Bool
+}
 @objc @objcMembers final public class MMAdRequestInfo : ObjectiveC.NSObject {
   @objc final public let adType: MobWithADSDKFramework.MMAdType
   @objc final public let adUnitId: Swift.String
@@ -1493,6 +1505,24 @@ extension UIKit.UIImage {
   #if compiler(>=5.3) && $NonescapableTypes
   public func getColors(quality: MobWithADSDKFramework.MOImageColorsQuality = .high) -> MobWithADSDKFramework.MOImageColors?
   #endif
+}
+@objc public enum MMRewardTrigger : Swift.Int {
+  case unknown = 0
+  case view
+  case click
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init(rawString: Swift.String?)
+  #endif
+  public var stringValue: Swift.String {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.Int)
+  #endif
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
 }
 @_inheritsConvenienceInitializers @objc public class MMPopUpAd : ObjectiveC.NSObject {
   @objc override dynamic public init()
@@ -1559,3 +1589,6 @@ extension MobWithADSDKFramework.MobWithRewardAd : MobWithADSDKFramework.MobWithI
 extension MobWithADSDKFramework.MOImageColorsQuality : Swift.Equatable {}
 extension MobWithADSDKFramework.MOImageColorsQuality : Swift.Hashable {}
 extension MobWithADSDKFramework.MOImageColorsQuality : Swift.RawRepresentable {}
+extension MobWithADSDKFramework.MMRewardTrigger : Swift.Equatable {}
+extension MobWithADSDKFramework.MMRewardTrigger : Swift.Hashable {}
+extension MobWithADSDKFramework.MMRewardTrigger : Swift.RawRepresentable {}

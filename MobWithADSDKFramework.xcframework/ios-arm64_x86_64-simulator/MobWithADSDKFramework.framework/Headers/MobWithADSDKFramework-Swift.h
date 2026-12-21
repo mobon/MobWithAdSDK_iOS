@@ -474,6 +474,12 @@ SWIFT_CLASS("_TtC21MobWithADSDKFramework9MMPopUpAd")
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
 @end
 
+typedef SWIFT_ENUM(NSInteger, MMRewardTrigger, open) {
+  MMRewardTriggerUnknown = 0,
+  MMRewardTriggerView = 1,
+  MMRewardTriggerClick = 2,
+};
+
 @protocol MMSplashAdDelegate;
 SWIFT_CLASS("_TtC21MobWithADSDKFramework10MMSplashAd")
 @interface MMSplashAd : NSObject
@@ -536,7 +542,14 @@ typedef SWIFT_ENUM(NSInteger, MWAdapterType, open) {
   MWAdapterTypeAdop = 7,
   MWAdapterTypeCauly = 8,
   MWAdapterTypeAdpopcorn = 9,
+  MWAdapterTypeMoloco = 10,
 };
+
+SWIFT_PROTOCOL("_TtP21MobWithADSDKFramework20MWBiddingAdapterBase_")
+@protocol MWBiddingAdapterBase <MWAdapterBase>
+- (void)getTokenWithCompletion:(void (^ _Nonnull)(NSString * _Nullable))completion;
+- (BOOL)loadAdWithAdRequestInfo:(MMAdRequestInfo * _Nonnull)adRequestInfo adMarkup:(NSString * _Nonnull)adMarkup SWIFT_WARN_UNUSED_RESULT;
+@end
 
 @class NSData;
 SWIFT_PROTOCOL("_TtP21MobWithADSDKFramework21MWSignalInitializable_")
@@ -572,6 +585,7 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _No
 - (void)setPangleAppIdWithAppId:(NSString * _Nonnull)appId;
 - (void)setDTExchangeAppIDWithAppId:(NSString * _Nonnull)appId;
 - (void)setInMobiAccountIdWithAccountId:(NSString * _Nonnull)accountId;
+- (void)setMolocoAppKey:(NSString * _Nonnull)appKey;
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
 @end
 
@@ -720,6 +734,7 @@ SWIFT_PROTOCOL("_TtP21MobWithADSDKFramework22MobWithPopupAdDelegate_")
 @protocol MobWithRewardAdDelegate;
 SWIFT_CLASS("_TtC21MobWithADSDKFramework15MobWithRewardAd")
 @interface MobWithRewardAd : NSObject
+@property (nonatomic, readonly) enum MMRewardTrigger rewardTrigger;
 @property (nonatomic, weak) id <MobWithRewardAdDelegate> _Nullable adDelegate;
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
 - (void)loadAd;
@@ -1257,6 +1272,12 @@ SWIFT_CLASS("_TtC21MobWithADSDKFramework9MMPopUpAd")
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
 @end
 
+typedef SWIFT_ENUM(NSInteger, MMRewardTrigger, open) {
+  MMRewardTriggerUnknown = 0,
+  MMRewardTriggerView = 1,
+  MMRewardTriggerClick = 2,
+};
+
 @protocol MMSplashAdDelegate;
 SWIFT_CLASS("_TtC21MobWithADSDKFramework10MMSplashAd")
 @interface MMSplashAd : NSObject
@@ -1319,7 +1340,14 @@ typedef SWIFT_ENUM(NSInteger, MWAdapterType, open) {
   MWAdapterTypeAdop = 7,
   MWAdapterTypeCauly = 8,
   MWAdapterTypeAdpopcorn = 9,
+  MWAdapterTypeMoloco = 10,
 };
+
+SWIFT_PROTOCOL("_TtP21MobWithADSDKFramework20MWBiddingAdapterBase_")
+@protocol MWBiddingAdapterBase <MWAdapterBase>
+- (void)getTokenWithCompletion:(void (^ _Nonnull)(NSString * _Nullable))completion;
+- (BOOL)loadAdWithAdRequestInfo:(MMAdRequestInfo * _Nonnull)adRequestInfo adMarkup:(NSString * _Nonnull)adMarkup SWIFT_WARN_UNUSED_RESULT;
+@end
 
 @class NSData;
 SWIFT_PROTOCOL("_TtP21MobWithADSDKFramework21MWSignalInitializable_")
@@ -1355,6 +1383,7 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _No
 - (void)setPangleAppIdWithAppId:(NSString * _Nonnull)appId;
 - (void)setDTExchangeAppIDWithAppId:(NSString * _Nonnull)appId;
 - (void)setInMobiAccountIdWithAccountId:(NSString * _Nonnull)accountId;
+- (void)setMolocoAppKey:(NSString * _Nonnull)appKey;
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
 @end
 
@@ -1503,6 +1532,7 @@ SWIFT_PROTOCOL("_TtP21MobWithADSDKFramework22MobWithPopupAdDelegate_")
 @protocol MobWithRewardAdDelegate;
 SWIFT_CLASS("_TtC21MobWithADSDKFramework15MobWithRewardAd")
 @interface MobWithRewardAd : NSObject
+@property (nonatomic, readonly) enum MMRewardTrigger rewardTrigger;
 @property (nonatomic, weak) id <MobWithRewardAdDelegate> _Nullable adDelegate;
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
 - (void)loadAd;
